@@ -1,0 +1,124 @@
+import type { ComponentProps } from "react";
+
+type IconProps = ComponentProps<"svg">;
+
+// Paths from Heroicons 24px solid and outline (MIT).
+export function HeartIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="m11.645 20.91-.007-.003-.022-.012a15.247 15.247 0 0 1-.383-.218 25.18 25.18 0 0 1-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0 1 12 5.052 5.5 5.5 0 0 1 16.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 0 1-4.244 3.17 15.247 15.247 0 0 1-.383.219l-.022.012-.007.004-.003.001a.752.752 0 0 1-.704 0l-.003-.001Z" />
+    </svg>
+  );
+}
+
+export function ArrowLeftIcon(props: IconProps) {
+  return (
+    <OutlineIcon {...props}>
+      <path d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+    </OutlineIcon>
+  );
+}
+
+export function ArrowRightIcon(props: IconProps) {
+  return (
+    <OutlineIcon {...props}>
+      <path d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+    </OutlineIcon>
+  );
+}
+
+export function ArrowPathIcon(props: IconProps) {
+  return (
+    <OutlineIcon {...props}>
+      <path d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+    </OutlineIcon>
+  );
+}
+
+export function MagnifyingGlassIcon(props: IconProps) {
+  return (
+    <OutlineIcon {...props}>
+      <path d="m21 21-5.197-5.197m0 0a7.5 7.5 0 1 0-10.607-10.607 7.5 7.5 0 0 0 10.607 10.607Z" />
+    </OutlineIcon>
+  );
+}
+
+export function MenuIcon(props: IconProps) {
+  return (
+    <OutlineIcon {...props}>
+      <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+    </OutlineIcon>
+  );
+}
+
+export function XMarkIcon(props: IconProps) {
+  return (
+    <OutlineIcon {...props}>
+      <path d="M6 18 18 6M6 6l12 12" />
+    </OutlineIcon>
+  );
+}
+
+export function CheckIcon(props: IconProps) {
+  return (
+    <OutlineIcon strokeWidth="2.5" {...props}>
+      <path d="m4.5 12.75 6 6 9-13.5" />
+    </OutlineIcon>
+  );
+}
+
+export function StarIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425L6.67 14.48l-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z" />
+    </svg>
+  );
+}
+
+export function EyeIcon(props: IconProps) {
+  return (
+    <OutlineIcon {...props}>
+      <path d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+      <path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+    </OutlineIcon>
+  );
+}
+
+export function EyeSlashIcon(props: IconProps) {
+  return (
+    <OutlineIcon {...props}>
+      <path d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+    </OutlineIcon>
+  );
+}
+
+export function SpeakerWaveIcon(props: IconProps) {
+  return (
+    <OutlineIcon {...props}>
+      <path d="M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354a9.01 9.01 0 0 1 0-4.792C2.806 8.757 3.63 8.25 4.51 8.25h2.24Z" />
+    </OutlineIcon>
+  );
+}
+
+export function SpeakerXMarkIcon(props: IconProps) {
+  return (
+    <OutlineIcon {...props}>
+      <path d="M17.25 9.75l4.5 4.5m0-4.5-4.5 4.5M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354a9.01 9.01 0 0 1 0-4.792C2.806 8.757 3.63 8.25 4.51 8.25h2.24Z" />
+    </OutlineIcon>
+  );
+}
+
+function OutlineIcon(props: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    />
+  );
+}
