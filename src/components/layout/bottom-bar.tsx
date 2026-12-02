@@ -103,10 +103,6 @@ export function BottomBar({
             ))}
           </ul>
         </div>
-
-        <p lang="en" className="mt-9 text-center text-xs uppercase">
-          A little sky, a lot of love.
-        </p>
       </div>
     </footer>
   );

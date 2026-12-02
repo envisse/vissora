@@ -1,24 +1,54 @@
 "use client";
 
-import { type RefObject, useState } from "react";
+import { type RefObject, useRef, useState } from "react";
+
+import { cn } from "@/lib/utils";
+import { useTemplateMediaSource } from "@/src/components/template/template-asset-gate";
 import { Button } from "@/src/components/ui/button";
 import {
   SpeakerWaveIcon,
   SpeakerXMarkIcon,
 } from "@/src/components/ui/heroicons";
 
+import type { AudioClip } from "../audio";
+import { ClipAudio, playAudioClip } from "./ClipAudio";
+
 export function MusicPlayer({
-  src,
+  clip,
   audioRef,
+  className,
 }: {
-  src: string;
-  audioRef: RefObject<HTMLAudioElement | null>;
+  clip: AudioClip;
+  audioRef?: RefObject<HTMLAudioElement | null>;
+  className?: string;
 }) {
+  const src = useTemplateMediaSource(clip.src);
+  return (
+    <MusicToggle
+      key={JSON.stringify(clip)}
+      clip={{ ...clip, src }}
+      audioRef={audioRef}
+      className={className}
+    />
+  );
+}
+
+function MusicToggle({
+  clip,
+  audioRef,
+  className,
+}: {
+  clip: AudioClip;
+  audioRef?: RefObject<HTMLAudioElement | null>;
+  className?: string;
+}) {
+  const localRef = useRef<HTMLAudioElement>(null);
+  const ref = audioRef ?? localRef;
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState("");
 
   async function toggle() {
-    const audio = audioRef.current;
+    const audio = ref.current;
     if (!audio) return;
     setError("");
     if (!audio.paused) {
@@ -26,46 +56,40 @@ export function MusicPlayer({
       return;
     }
     try {
-      await audio.play();
+      await playAudioClip(audio, clip);
     } catch {
       setError("Musik belum bisa diputar.");
     }
   }
 
   return (
-    <>
-      <audio
-        ref={audioRef}
-        src={src}
-        preload="none"
+    <div className={cn("fixed bottom-5 left-5 z-50", className)}>
+      <ClipAudio
+        clip={clip}
+        audioRef={ref}
         loop
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
+        onPlaybackChange={setPlaying}
+        onError={() => setError("Musik belum bisa diputar.")}
       />
-      <div className="fixed bottom-5 left-5 z-50 flex max-w-[calc(100%-2.5rem)] items-center gap-2">
-        <Button
-          type="button"
-          variant="outline"
-          size="icon"
-          onClick={toggle}
-          aria-label={playing ? "Jeda musik" : "Putar musik"}
-          className="size-9 rounded-full border-0 bg-white text-slate-500 shadow-lg hover:bg-slate-100 hover:text-slate-700"
-        >
-          {playing ? (
-            <SpeakerWaveIcon className="size-4" />
-          ) : (
-            <SpeakerXMarkIcon className="size-4" />
-          )}
-        </Button>
-        {error && (
-          <span
-            role="status"
-            className="rounded-full bg-white px-3 py-1 text-sm text-stone-800"
-          >
-            {error}
-          </span>
+      <Button
+        type="button"
+        variant="outline"
+        size="icon"
+        onClick={toggle}
+        aria-label="Musik latar"
+        aria-pressed={playing}
+        title={playing ? "Matikan musik" : "Hidupkan musik"}
+        className="size-11 rounded-full! border-0 bg-white text-slate-600! shadow-lg hover:bg-slate-100 hover:text-slate-900!"
+      >
+        {playing ? (
+          <SpeakerWaveIcon className="size-5" />
+        ) : (
+          <SpeakerXMarkIcon className="size-5" />
         )}
-      </div>
-    </>
+      </Button>
+      <span role="status" className="sr-only">
+        {error}
+      </span>
+    </div>
   );
 }

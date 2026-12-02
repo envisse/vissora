@@ -107,12 +107,12 @@
 }
 
 .cover {
-  --cover-color: #eaf4fb;
-  --cover-ink: #436f8d;
-  --cover-sky: #ddebfa;
-  --cover-hill: #a9cce2;
-  --cover-foreground: #779eb9;
-  --cover-leaf: #7398b1;
+  --cover-color: #f3f2e8;
+  --cover-ink: #536952;
+  --cover-sky: #e1eadc;
+  --cover-hill: #96ae91;
+  --cover-foreground: #607c65;
+  --cover-leaf: #788e6d;
 
   position: relative;
   isolation: isolate;
@@ -129,62 +129,6 @@
   color: var(--cover-ink);
   text-align: center;
   container-type: inline-size;
-}
-
-.cover[data-tone="olive"] {
-  --cover-color: #f3f2e8;
-  --cover-ink: #536952;
-  --cover-sky: #e1eadc;
-  --cover-hill: #96ae91;
-  --cover-foreground: #607c65;
-  --cover-leaf: #788e6d;
-}
-
-.cover[data-tone="sand"],
-.cover[data-tone="ivory"],
-.cover[data-tone="rose"] {
-  --cover-color: #f1e7d8;
-  --cover-ink: #795e46;
-  --cover-sky: #f8eee3;
-  --cover-hill: #d4b99a;
-  --cover-foreground: #a48a6e;
-  --cover-leaf: #9b826a;
-}
-
-.cover[data-tone="ivory"] {
-  --cover-color: #f5f0e7;
-}
-
-.cover[data-tone="rose"] {
-  --cover-color: #fbefeb;
-  --cover-ink: #8d635a;
-  --cover-leaf: #849575;
-}
-
-.cover[data-tone="sea"] {
-  --cover-color: #e6eeec;
-  --cover-ink: #3e676e;
-}
-
-.cover[data-motif="frame"]::before,
-.cover[data-motif="oval"]::before,
-.cover[data-motif="oval"]::after {
-  position: absolute;
-  z-index: -1;
-  inset: 7%;
-  border: 1px solid var(--cover-leaf);
-  opacity: 0.36;
-  content: "";
-}
-
-.cover[data-motif="oval"]::before {
-  border-radius: 47%;
-}
-
-.cover[data-motif="oval"]::after {
-  inset: 22% 12%;
-  border-radius: 44%;
-  transform: rotate(-18deg);
 }
 
 .coverMark {
@@ -317,24 +261,4 @@
   background: #4d6d58;
   color: white;
   font-size: clamp(0.43rem, 3.4cqw, 0.66rem);
-}
-
-.preview {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  width: min(28rem, calc(100% - 2rem));
-  height: fit-content;
-  max-height: calc(100dvh - 2rem);
-  margin: auto;
-  overflow: auto;
-  border: 1px solid #d8e6ef;
-  border-radius: 1.5rem;
-  background: white;
-  color: #1b415b;
-  box-shadow: 0 1.25rem 4rem #12395133;
-}
-
-.preview::backdrop {
-  background: #132d4699;
 }

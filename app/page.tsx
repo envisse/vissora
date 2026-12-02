@@ -4,10 +4,15 @@ import Link from "next/link";
 
 import { AppBar } from "@/src/components/layout/app-bar";
 import { BottomBar } from "@/src/components/layout/bottom-bar";
-import { Button } from "@/src/components/ui/button";
-import { CheckIcon, HeartIcon, XMarkIcon } from "@/src/components/ui/heroicons";
-import { SereneVowsPreviewCard } from "@/src/components/template/serene_vows/preview-card";
-import { cn } from "@/lib/utils";
+import { Button, buttonVariants } from "@/src/components/ui/button";
+import { CheckIcon, HeartIcon } from "@/src/components/ui/heroicons";
+import { getTemplatesByCategory } from "@/src/templates/registry";
+import {
+  templateCatalogHref,
+  templateCategories,
+} from "@/src/templates/catalog";
+import { templatePriceClasses } from "@/src/templates/pricing";
+import { cn, formatRupiah } from "@/lib/utils";
 
 import styles from "./landing.module.css";
 import { LandingReviews } from "./landing-reviews";
@@ -28,11 +33,12 @@ const outlineButton =
 
 const packages = [
   {
-    name: "Simpel",
+    name: templatePriceClasses[199_000],
     description: "Yang penting kabar bahagianya sampai.",
-    price: "Rp199.000",
+    price: 199_000,
+    featured: false,
     features: [
-      "Pilihan tema basic",
+      `Pilihan tema kelas ${templatePriceClasses[199_000]}`,
       "Info acara & petunjuk lokasi",
       "Galeri sampai 8 foto",
       "Nama tamu di undangan",
@@ -40,155 +46,50 @@ const packages = [
     ],
   },
   {
-    name: "Berkenang",
+    name: templatePriceClasses[349_000],
     description: "Biar cerita kalian terasa lebih dekat.",
-    price: "Rp349.000",
+    price: 349_000,
     featured: true,
     features: [
-      "Semua fitur paket Simpel",
-      "Akses semua tema premium",
+      `Semua fitur paket ${templatePriceClasses[199_000]}`,
+      `Akses semua tema kelas ${templatePriceClasses[349_000]}`,
       "Galeri sampai 20 foto",
       "Musik & cerita perjalanan kalian",
       "Amplop digital & kelola tamu",
     ],
   },
   {
-    name: "Istimewa",
+    name: templatePriceClasses[499_000],
     description: "Sentuhan ekstra untuk momen spesial.",
-    price: "Rp499.000",
+    price: 499_000,
+    featured: false,
     features: [
-      "Semua fitur paket Berkenang",
+      `Semua fitur paket ${templatePriceClasses[349_000]}`,
       "Galeri sampai 40 foto + video",
-      "Ganti tema sebelum dibagikan",
       "Bantuan pengisian undangan",
       "Prioritas bantuan tim Vissora",
     ],
   },
-];
-
-type Theme = {
-  id: string;
-  name: string;
-  couple: string;
-  description: string;
-  tone: "cloud" | "ivory" | "olive" | "rose" | "sand" | "sea";
-  motif: "clouds" | "frame" | "sprigs" | "oval";
-  tier: "Basic" | "Premium";
-  badge?: string;
-};
-
-const oliveGarden: Theme = {
-  id: "olive-garden",
-  name: "Olive Garden",
-  couple: "Alya & Raka",
-  description: "Nuansa hijau yang hangat dan tenang.",
-  tone: "olive",
-  motif: "sprigs",
-  tier: "Premium",
-};
-
-const themeGroups: { label: string; items: (Theme | "serene-vows")[] }[] = [
-  {
-    label: "Minimalis & modern",
-    items: [
-      "serene-vows",
-      {
-        id: "ivory-letter",
-        name: "Ivory Letter",
-        couple: "Keira & Dimas",
-        description: "Sederhana, tapi tetap terasa istimewa.",
-        tone: "ivory",
-        motif: "frame",
-        tier: "Basic",
-      },
-    ],
-  },
-  {
-    label: "Floral & natural",
-    items: [
-      oliveGarden,
-      {
-        id: "blooming-love",
-        name: "Blooming Love",
-        couple: "Cinta & Bima",
-        description: "Bunga kecil, bahagia yang besar.",
-        tone: "rose",
-        motif: "sprigs",
-        tier: "Premium",
-      },
-    ],
-  },
-  {
-    label: "Tradisional",
-    items: [
-      {
-        id: "javanese-soul",
-        name: "Javanese Soul",
-        couple: "Sekar & Bagas",
-        description: "Hangatnya tradisi dalam satu undangan.",
-        tone: "sand",
-        motif: "oval",
-        tier: "Premium",
-      },
-      {
-        id: "sagara",
-        name: "Sagara",
-        couple: "Laras & Aditya",
-        description: "Sentuhan nusantara yang berkarakter.",
-        tone: "sea",
-        motif: "oval",
-        tier: "Premium",
-      },
-    ],
-  },
-];
+] as const;
 
 function Cloud({ className }: { className: string }) {
   return <span aria-hidden="true" className={cn(styles.cloud, className)} />;
 }
 
-function InvitationCover({
-  theme,
-  featured = false,
-}: {
-  theme: Theme;
-  featured?: boolean;
-}) {
+function HeroInvitationMockup() {
   return (
-    <div
-      aria-hidden="true"
-      className={cn(styles.cover, featured && styles.featuredCover)}
-      data-tone={theme.tone}
-      data-motif={theme.motif}
-    >
-      {theme.motif === "clouds" && (
-        <>
-          <Cloud className="top-23 -left-3 w-2/5 text-white/75" />
-          <Cloud className="right-5 bottom-23 w-2/5 text-white/80" />
-        </>
-      )}
-      {theme.motif === "sprigs" && (
-        <>
-          <span className={styles.sprig} />
-          <span className={cn(styles.sprig, styles.sprigRight)} />
-        </>
-      )}
-
-      <span className={styles.coverMark}>
-        {featured ? "We are getting married" : "The wedding of"}
-      </span>
+    <div aria-hidden="true" className={cn(styles.cover, styles.featuredCover)}>
+      <span className={styles.sprig} />
+      <span className={cn(styles.sprig, styles.sprigRight)} />
+      <span className={styles.coverMark}>We are getting married</span>
       <div className={styles.landscape}>
         <span className={styles.hill} />
         <span className={styles.foregroundHill} />
       </div>
-      <span className={styles.coverNames}>{theme.couple}</span>
-      {featured && (
-        <span className={styles.coverMark}>Dua hati, satu cerita</span>
-      )}
-      <span className={styles.coverMark}>
-        {featured ? "21 · 02 · 2027" : "21 Februari 2027"}
-      </span>
-      {featured && <span className={styles.mockupAction}>Buka undangan</span>}
+      <span className={styles.coverNames}>Alya &amp; Raka</span>
+      <span className={styles.coverMark}>Dua hati, satu cerita</span>
+      <span className={styles.coverMark}>21 · 02 · 2027</span>
+      <span className={styles.mockupAction}>Buka undangan</span>
     </div>
   );
 }
@@ -293,7 +194,7 @@ export default async function Home() {
                 </span>
               </div>
               <div className={cn(styles.mockup, styles.mockupFront)}>
-                <InvitationCover theme={oliveGarden} featured />
+                <HeroInvitationMockup />
               </div>
               <div className="absolute right-0 bottom-[1%] z-20 flex items-center gap-2 rounded-2xl bg-white px-3 py-2.5 sm:right-[1%] sm:gap-3 sm:px-4 sm:py-3">
                 <span className="grid size-8 place-items-center rounded-full bg-[#e3f2e7] text-[#377b57] sm:size-10">
@@ -372,10 +273,12 @@ export default async function Home() {
 
             <div className="mt-7 grid gap-5 md:grid-cols-3 lg:mt-10 lg:gap-7">
               {packages.map((offer) => (
-                <article
+                <Link
                   key={offer.name}
+                  href={templateCatalogHref({ price: offer.price })}
+                  aria-label={`Pilih ${offer.name}`}
                   className={cn(
-                    "flex flex-col rounded-3xl border p-5 hover:shadow-sm motion-safe:transition-[box-shadow,translate] motion-safe:duration-200 motion-safe:ease-out motion-safe:hover:-translate-y-0.5 xl:p-7",
+                    "flex flex-col rounded-3xl border p-5 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary motion-safe:transition-[box-shadow,translate] motion-safe:duration-200 motion-safe:ease-out motion-safe:hover:-translate-y-0.5 xl:p-7",
                     offer.featured
                       ? "border-brand-primary/55 bg-brand-mist"
                       : "border-brand-line bg-white",
@@ -395,7 +298,7 @@ export default async function Home() {
                   <div className="mt-7">
                     <p className="text-sm text-brand-muted">Mulai dari</p>
                     <p className="mt-0.5 text-4xl font-bold tracking-tight">
-                      {offer.price}
+                      {formatRupiah(offer.price)}
                     </p>
                     <p className="mt-2 text-xs text-brand-muted">
                       sekali bayar / undangan
@@ -409,14 +312,18 @@ export default async function Home() {
                       </li>
                     ))}
                   </ul>
-                  <Button
-                    asChild
-                    variant={offer.featured ? "default" : "outline"}
-                    className={offer.featured ? primaryButton : outlineButton}
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      buttonVariants({
+                        variant: offer.featured ? "default" : "outline",
+                      }),
+                      offer.featured ? primaryButton : outlineButton,
+                    )}
                   >
-                    <Link href="/signup">Pilih {offer.name}</Link>
-                  </Button>
-                </article>
+                    Pilih {offer.name}
+                  </span>
+                </Link>
               ))}
             </div>
 
@@ -450,96 +357,19 @@ export default async function Home() {
 
             <div
               id="katalog-tema"
-              className="mt-10 grid scroll-mt-24 gap-8 lg:mt-16 lg:grid-cols-3"
+              className="mt-10 grid scroll-mt-24 gap-10 lg:mt-16"
             >
-              {themeGroups.map((group) => (
+              {templateCategories.map((group) => (
                 <div key={group.label}>
                   <h3 className="mb-5 text-lg font-bold lg:mb-8">
                     {group.label}
                   </h3>
-                  <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1 lg:gap-7">
-                    {group.items.map((theme) => {
-                      if (theme === "serene-vows") {
-                        return <SereneVowsPreviewCard key={theme} />;
-                      }
-
-                      const previewId = `preview-${theme.id}`;
-
-                      return (
-                        <article
-                          key={theme.id}
-                          className="rounded-3xl border border-brand-line bg-white p-3 hover:shadow-sm motion-safe:transition-[box-shadow,translate] motion-safe:duration-200 motion-safe:ease-out motion-safe:hover:-translate-y-0.5"
-                        >
-                          <div className="relative">
-                            <InvitationCover theme={theme} />
-                            {theme.badge && (
-                              <span className="absolute top-3 left-3 rounded-full bg-white px-4 py-1.5 text-xs text-brand-primary uppercase">
-                                {theme.badge}
-                              </span>
-                            )}
-                          </div>
-                          <div className="px-3 pt-3 pb-2">
-                            <h4 className="text-xl font-bold">{theme.name}</h4>
-                            <p className="mt-1.5 text-sm text-brand-muted">
-                              {theme.description}
-                            </p>
-                            <div className="mt-3 flex items-center justify-between gap-3">
-                              <Button
-                                type="button"
-                                variant="link"
-                                popoverTarget={previewId}
-                                className="h-auto rounded-sm p-0 font-semibold text-brand-primary hover:text-brand-primary-hover focus-visible:ring-brand-primary"
-                                aria-label={`Lihat tema ${theme.name}`}
-                              >
-                                Lihat tema
-                              </Button>
-                              <span className="text-xs text-brand-muted">
-                                {theme.tier}
-                              </span>
-                            </div>
-                          </div>
-
-                          <div
-                            id={previewId}
-                            popover="auto"
-                            data-ui-popover
-                            role="dialog"
-                            aria-labelledby={`${previewId}-title`}
-                            className={cn(styles.preview, "p-4 sm:p-6")}
-                          >
-                            <div className="mb-4 flex items-center justify-between gap-3">
-                              <h4
-                                id={`${previewId}-title`}
-                                className="text-xl font-bold"
-                              >
-                                {theme.name}
-                              </h4>
-                              <Button
-                                type="button"
-                                variant="ghost"
-                                size="icon"
-                                aria-label="Tutup pratinjau tema"
-                                popoverTarget={previewId}
-                                popoverTargetAction="hide"
-                                className="rounded-full text-brand-ink hover:bg-brand-mist focus-visible:ring-brand-primary"
-                              >
-                                <XMarkIcon className="size-5" />
-                              </Button>
-                            </div>
-                            <InvitationCover theme={theme} />
-                            <p className="mt-4 text-brand-muted">
-                              {theme.description}
-                            </p>
-                            <Button
-                              asChild
-                              className={cn(primaryButton, "mt-4 w-full")}
-                            >
-                              <Link href="/signup">Pakai tema ini</Link>
-                            </Button>
-                          </div>
-                        </article>
-                      );
-                    })}
+                  <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
+                    {getTemplatesByCategory(group.category).map(
+                      ({ config, PreviewCard }) => (
+                        <PreviewCard key={config.slug} />
+                      ),
+                    )}
                   </div>
                 </div>
               ))}
@@ -551,7 +381,7 @@ export default async function Home() {
                 variant="outline"
                 className={cn(outlineButton, "sm:min-w-64")}
               >
-                <Link href="#katalog-tema">Lihat semua tema</Link>
+                <Link href={templateCatalogHref()}>Lihat semua tema</Link>
               </Button>
             </div>
           </div>

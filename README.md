@@ -13,15 +13,28 @@ Isi `SUPABASE_URL` dan `SUPABASE_PUBLISHABLE_KEY` di `.env` dengan Project URL d
 
 - Aktifkan provider **Email** untuk masuk dan daftar dengan email serta kata sandi.
 - Atur **Site URL** di **Authentication → URL Configuration** ke URL aplikasi, misalnya `http://localhost:3000` saat pengembangan.
-- Jika **Confirm email** aktif, arahkan tautan di template **Confirm signup** ke URL ini.
 
-```text
-{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email
-```
+### Email verifikasi Vissora
+
+1. Aktifkan **Confirm email** pada provider **Email**.
+2. Buka **Authentication → Email Templates → Confirm sign up**, isi subjek dengan **Verifikasi email akun Vissora**, lalu salin seluruh isi [confirmation.html](supabase/templates/confirmation.html) ke bagian HTML dan simpan. Tautan di template memakai **Site URL** untuk menuju `/auth/confirm` di aplikasi.
+3. Di **Authentication → Custom SMTP**, hubungkan penyedia SMTP, isi nama pengirim dengan **Vissora**, dan gunakan alamat pengirim pada domain yang sudah diverifikasi di penyedia SMTP. Dengan konfigurasi ini, kolom **From** memakai identitas Vissora.
+
+[Panduan template email Supabase](https://supabase.com/docs/guides/auth/auth-email-templates) · [Panduan custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp)
+
+Untuk mengaktifkan tombol **Daftar dengan Google** di `/signup`:
+
+1. Buat OAuth Client bertipe **Web application** di Google Cloud. Tambahkan URL aplikasi ke **Authorized JavaScript origins** dan URL callback yang ditampilkan Supabase ke **Authorized redirect URIs**. URL callback Supabase biasanya `https://<project-ref>.supabase.co/auth/v1/callback`.
+2. Aktifkan provider **Google** di **Authentication → Sign In / Providers** pada dashboard Supabase, lalu masukkan Client ID dan Client Secret dari Google Cloud.
+3. Di **Authentication → URL Configuration → Redirect URLs**, tambahkan `http://localhost:3000/auth/callback` untuk pengembangan dan `https://<domain-produksi>/auth/callback` untuk produksi. Sesuaikan keduanya dengan alamat aplikasi yang digunakan.
+
+[Panduan konfigurasi Google di Supabase](https://supabase.com/docs/guides/auth/social-sign-in/auth-google)
 
 Pengguna dapat masuk lewat `/login` dan mendaftar lewat `/signup`. Supabase menyimpan sesi dalam cookie `HttpOnly`. `/account` memverifikasi sesi di server dan menyediakan tombol keluar. Jika menambah halaman server yang memerlukan sesi, tambahkan rutenya ke `matcher` di `proxy.ts` agar cookie diperbarui. [Panduan Supabase Auth SSR](https://supabase.com/docs/guides/getting-started/tutorials/with-nextjs)
 
 ## Akses tabel
+
+`public.invitation_user` menyimpan template yang ditambahkan ke profil. `id_template` berisi slug katalog. Supabase mengisi pemilik dan tanggal secara otomatis. [Migrasi skema undangan](supabase/migrations/20261128030000_rename_invitation_and_add_config_rsvp.sql) mengganti nama tabel lama dan menambahkan `invitation_config` serta `invitation_rsvp`. Operasi tabel profil tersedia di [service undangan](src/services/undangan-user.ts).
 
 Deklarasikan aksi sekali per tabel di modul server. Contoh berikut mengasumsikan tabel `notes` yang sudah ada dengan primary key `id`.
 
@@ -46,64 +59,62 @@ Aktifkan Row Level Security dan buat policy di setiap tabel yang diekspos ke Dat
 
 ## Struktur template undangan
 
-Setiap desain memiliki slug kebab-case dan direktori versi seperti `v1`. Simpan komponen yang dipakai lintas desain di `src/features/invitations`, dan simpan desain serta data demonya di `src/templates`.
+Setiap desain memiliki slug kebab-case dan berada di folder kategorinya di `src/components`. Komponen lintas desain berada di `src/features/invitations`.
 
 ```text
 src/
   components/
-    layout/
+    minimalis/
+      serene-vows/
+        Template.tsx
+        config.ts
+        schema.ts
+        demo.ts
+        styles.module.css
+        preview-card.tsx
+        sections/
+      ivory-letter/
+        Template.tsx
+        config.ts
+        schema.ts
+        demo.ts
+        styles.module.css
+        preview-card.tsx
+        sections/
+      kitetsu/
+        Template.tsx
+        config.ts
+        schema.ts
+        demo.ts
+        styles.module.css
+        preview-card.tsx
+        sections/
     template/
-      serene_vows/
-        index.ts
-    ui/
+      preview-dialog.tsx
   features/
     invitations/
       types.ts
       validation.ts
       components/
-        RsvpForm.tsx
-        WishesList.tsx
-        MusicPlayer.tsx
-        Countdown.tsx
   templates/
     registry.ts
     types.ts
-    serene-vows/
-      v1/
-        Template.tsx
-        config.ts
-        schema.ts
-        demo.ts
-        styles.module.css
-        sections/
-          CoverSection.tsx
-          QuoteSection.tsx
-          CoupleSection.tsx
-          CountdownSection.tsx
-          EventsSection.tsx
-          GallerySection.tsx
-          HostsSection.tsx
-          RsvpSection.tsx
-          ClosingSection.tsx
-    nama-template-lain/
-      v1/
-        Template.tsx
-        config.ts
-        schema.ts
-        demo.ts
-        styles.module.css
-        sections/
 public/
   templates/
     serene-vows/
-      v1/
-        thumbnail.webp
-        decoration.webp
+    ivory-letter/
+    kitetsu/
 ```
 
-`Template.tsx` menyusun section. `config.ts` menentukan slug, versi, nama, deskripsi, dan thumbnail. `schema.ts` memvalidasi data yang diterima template. `demo.ts` berisi data contoh dan `styles.module.css` memuat gaya khusus versi tersebut. Simpan foto, dekorasi, dan audio di direktori publik dengan slug serta versi yang sama. `src/components/template/serene_vows/index.ts` mengekspor komponen Serene Vows untuk dipakai dari direktori komponen.
+`Template.tsx` menyusun section. `config.ts` menentukan slug, kategori, nama, deskripsi, dan thumbnail. `schema.ts` memvalidasi data template. `demo.ts` menyediakan data awal dan data pratinjau. `styles.module.css` memuat gaya khusus desain, dan `preview-card.tsx` menyusun kartu katalog serta cuplikannya. Simpan aset di `public/templates/{slug}`.
 
-Untuk menambah desain atau versi, buat direktori yang sesuai, tambahkan aset dan data demo, lalu daftarkan `config`, `schema`, `demo`, dan `Template` di `src/templates/registry.ts`. Buka `/templates/{slug}/{version}` untuk melihatnya. Serene Vows tersedia di `/templates/serene-vows/v1?to=Nama%20Tamu`. Konfirmasi RSVP dan ucapan pada demo hanya berlaku sampai halaman dimuat ulang.
+Daftarkan `config`, `schema`, `demo`, `Template`, dan kartu preview di `src/templates/registry.ts`. Katalog mengelompokkan template terdaftar berdasarkan kategori di konfigurasi. Rute demo memakai slug langsung.
+
+- `/templates/serene-vows?to=Nama%20Tamu`
+- `/templates/ivory-letter?to=Nama%20Tamu`
+- `/templates/kitetsu?to=Nama%20Tamu`
+
+RSVP Ivory Letter dan Kitetsu disimpan di browser perangkat pengunjung untuk keperluan demo. RSVP Serene Vows berlaku sampai halaman dimuat ulang.
 
 | Nama file              | Isi                              |
 | ---------------------- | -------------------------------- |

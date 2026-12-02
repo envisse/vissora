@@ -1,26 +1,24 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
-import { Button } from "@/src/components/ui/button";
-import { ArrowLeftIcon, HeartIcon } from "@/src/components/ui/heroicons";
-import { TextField } from "@/src/components/ui/text-field";
+import { getAccountProfile } from "@/lib/auth/account";
+import { HeartIcon } from "@/src/components/ui/heroicons";
+import { SignupForm } from "./signup-form";
 
 export const metadata: Metadata = { title: "Daftar | Vissora" };
 
-const controlHeight =
-  "h-10 [@media(min-height:48rem)]:h-12 [@media(min-height:70rem)]:h-14";
+export default async function SignupPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ status?: string | string[] }>;
+}) {
+  const [profile, { status }] = await Promise.all([
+    getAccountProfile(),
+    searchParams,
+  ]);
+  if (profile) redirect("/account");
 
-const inputStyle = `${controlHeight} rounded-xl border-auth-line bg-white px-4 text-auth-ink placeholder:text-auth-placeholder focus-visible:ring-auth-accent sm:text-base`;
-
-const fieldStyle = "gap-1 [@media(min-height:70rem)]:gap-2";
-const labelStyle =
-  "text-sm leading-4 font-normal [@media(min-height:70rem)]:text-base [@media(min-height:70rem)]:leading-5";
-
-const checkboxStyle =
-  "size-5 shrink-0 appearance-none rounded-md border border-auth-line bg-white accent-auth-accent checked:appearance-auto focus-visible:ring-2 focus-visible:ring-auth-accent focus-visible:outline-none motion-safe:transition-[background-color,border-color,box-shadow] motion-safe:duration-200 forced-colors:appearance-auto";
-
-export default function SignupPage() {
   return (
     <main
       lang="id"
@@ -76,92 +74,14 @@ export default function SignupPage() {
               </p>
             </header>
             <div>
-              <Button
-                type="button"
-                variant="outline"
-                disabled
-                className={`${controlHeight} w-full gap-3.5 rounded-xl border-auth-line bg-white text-base font-normal text-auth-ink disabled:opacity-100`}
-              >
-                <Image
-                  src="https://developers.google.com/static/identity/images/g-logo.png"
-                  alt=""
-                  width={20}
-                  height={20}
-                  unoptimized
-                />
-                Daftar dengan Google
-              </Button>
-
-              <div className="my-2 flex items-center gap-5 text-sm leading-4 text-auth-muted [@media(min-height:70rem)]:my-7">
-                <span aria-hidden="true" className="h-px flex-1 bg-auth-line" />
-                <span>atau pakai email</span>
-                <span aria-hidden="true" className="h-px flex-1 bg-auth-line" />
-              </div>
-
-              <div className="grid gap-2 sm:[@media(max-height:38rem)]:grid-cols-2 [@media(min-height:70rem)]:gap-4">
-                <TextField
-                  label="Nama lengkap"
-                  fieldClassName={fieldStyle}
-                  labelClassName={labelStyle}
-                  id="auth-signup-name"
-                  autoComplete="name"
-                  placeholder="Mau dipanggil siapa?"
-                  className={inputStyle}
-                />
-                <TextField
-                  label="Email"
-                  fieldClassName={fieldStyle}
-                  labelClassName={labelStyle}
-                  id="auth-signup-email"
-                  type="email"
-                  autoComplete="email"
-                  placeholder="nama@email.com"
-                  className={inputStyle}
-                />
-                <TextField
-                  label="Password"
-                  fieldClassName={fieldStyle}
-                  labelClassName={labelStyle}
-                  id="auth-signup-password"
-                  type="password"
-                  autoComplete="new-password"
-                  placeholder="Buat password, min. 8 karakter"
-                  className={inputStyle}
-                  toggleClassName="text-auth-muted hover:bg-auth-line/50 hover:text-auth-ink focus-visible:ring-auth-accent"
-                />
-                <TextField
-                  label="Konfirmasi password"
-                  fieldClassName={fieldStyle}
-                  labelClassName={labelStyle}
-                  id="auth-signup-password-confirmation"
-                  type="password"
-                  autoComplete="new-password"
-                  placeholder="Ulangi password kamu"
-                  className={inputStyle}
-                  toggleClassName="text-auth-muted hover:bg-auth-line/50 hover:text-auth-ink focus-visible:ring-auth-accent"
-                />
-              </div>
-              <div className="mt-3 max-w-xs [@media(min-height:70rem)]:mt-6">
-                <label className="flex items-start gap-2.5 text-xs leading-4 text-auth-muted [@media(min-height:70rem)]:text-sm [@media(min-height:70rem)]:leading-relaxed">
-                  <input type="checkbox" className={checkboxStyle} />
-                  <span>
-                    Aku setuju dengan{" "}
-                    <span className="text-auth-accent">
-                      Syarat &amp; Ketentuan
-                    </span>{" "}
-                    dan{" "}
-                    <span className="text-auth-accent">Kebijakan Privasi</span>.
-                  </span>
-                </label>
-              </div>
-              <Button
-                type="button"
-                variant="default"
-                disabled
-                className={`${controlHeight} mt-3 w-full rounded-xl bg-auth-accent text-base font-semibold text-white hover:bg-auth-accent/90 focus-visible:ring-auth-accent disabled:pointer-events-auto disabled:cursor-not-allowed disabled:opacity-100 [@media(min-height:70rem)]:mt-6`}
-              >
-                Buat akun
-              </Button>
+              {(status === "callback-failed" ||
+                status === "confirmation-failed") && (
+                <p role="alert" className="mb-3 text-sm text-destructive">
+                  Pendaftaran belum selesai. Coba daftar lagi atau gunakan
+                  tautan konfirmasi terbaru.
+                </p>
+              )}
+              <SignupForm />
 
               <p className="mt-3 flex flex-wrap justify-center gap-x-2.5 gap-y-1 text-center text-sm text-auth-muted [@media(min-height:70rem)]:mt-7 [@media(min-height:70rem)]:text-base">
                 Udah punya akun?

@@ -3,13 +3,19 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { getAccountProfile } from "@/lib/auth/account";
+import { getCheckoutReturnPath } from "@/lib/auth/checkout-return";
 import { HeartIcon } from "@/src/components/ui/heroicons";
 import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = { title: "Masuk | Vissora" };
 
-export default async function LoginPage() {
-  if (await getAccountProfile()) redirect("/account");
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string | string[] }>;
+}) {
+  const returnPath = getCheckoutReturnPath((await searchParams).next);
+  if (await getAccountProfile()) redirect(returnPath ?? "/account");
 
   return (
     <main
@@ -65,7 +71,7 @@ export default async function LoginPage() {
                 Yuk, lanjut bikin cerita bahagiamu.
               </p>
             </header>
-            <LoginForm />
+            <LoginForm returnPath={returnPath} />
             <div>
               <p className="mt-3 flex flex-wrap justify-center gap-x-2.5 gap-y-1 text-center text-sm text-auth-muted [@media(min-height:56rem)]:mt-7 [@media(min-height:56rem)]:text-base">
                 Belum punya akun?

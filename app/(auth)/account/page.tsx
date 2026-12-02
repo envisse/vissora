@@ -2,53 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Button } from "@/src/components/ui/button";
-import { HeartIcon } from "@/src/components/ui/heroicons";
 import { getAccountProfile } from "@/lib/auth/account";
-import { InvitationList, type Invitation } from "./invitation-list";
+import { undanganUserService } from "@/src/services/undangan-user";
+import { getTemplate } from "@/src/templates/registry";
+
+import { InvitationList } from "./invitation-list";
 
 export const metadata: Metadata = { title: "Ruang Kalian | Vissora" };
-
-const previewInvitations = [
-  {
-    id: "olive-garden",
-    name: "Alya & Raka",
-    couple: "Alya & Raka",
-    date: "21 · 02 · 2027",
-    theme: "Olive Garden",
-    plan: "Premium",
-    tone: "olive",
-    status: "draft",
-    progress: 65,
-    nextStep: "Lengkapi foto dan cerita kalian.",
-    updated: "Diubah 5 menit lalu",
-  },
-  {
-    id: "cloud-nine",
-    name: "Alya & Raka · versi 2",
-    couple: "Alya & Raka",
-    date: "21 · 02 · 2027",
-    theme: "Cloud Nine",
-    plan: "Premium",
-    tone: "cloud",
-    status: "draft",
-    progress: 30,
-    nextStep: "Tambahkan informasi acara kalian.",
-    updated: "Diubah kemarin",
-  },
-  {
-    id: "ivory-letter",
-    name: "Syukuran Alya & Raka",
-    couple: "Alya & Raka",
-    date: "28 · 02 · 2027",
-    theme: "Ivory Letter",
-    plan: "Basic",
-    tone: "ivory",
-    status: "online",
-    guests: 42,
-    wishes: 18,
-    updated: "Online sejak 18 November 2026",
-  },
-] satisfies readonly Invitation[];
 
 const joinDateFormatter = new Intl.DateTimeFormat("id-ID", {
   month: "long",
@@ -63,7 +23,23 @@ export default async function AccountPage({
 }) {
   const profile = await getAccountProfile();
   if (!profile) redirect("/login");
-  const { status } = await searchParams;
+  const [{ status }, records] = await Promise.all([
+    searchParams,
+    undanganUserService.list().catch(() => null),
+  ]);
+  const invitations = records?.map((record) => {
+    const template = getTemplate(record.id_template)?.config;
+    return {
+      id: record.id,
+      name: record.mempelai,
+      theme: template?.name ?? record.id_template,
+      thumbnail: template?.thumbnail,
+      demoHref: template ? `/templates/${template.slug}` : undefined,
+      editorHref: template ? `/editor/${record.id}` : undefined,
+      createdAt: record.tanggal_dibuat,
+      updatedAt: record.tanggal_update,
+    };
+  });
   const nameParts = profile.name.split(/\s+/);
   const initials = nameParts
     .slice(0, 2)
@@ -71,10 +47,6 @@ export default async function AccountPage({
     .join("")
     .toUpperCase();
   const dateJoined = Date.parse(profile.createdAt);
-  const draftCount = previewInvitations.filter(
-    (invitation) => invitation.status === "draft",
-  ).length;
-
   return (
     <div className="mx-auto w-full max-w-7xl px-5 pt-7 pb-12 sm:px-8 sm:pt-9 sm:pb-16 lg:px-12">
       <nav
@@ -140,9 +112,11 @@ export default async function AccountPage({
           >
             Ubah profil
           </Button>
-          <p className="text-center text-xs text-brand-muted">
-            {previewInvitations.length} contoh undangan · {draftCount} draf
-          </p>
+          {invitations && (
+            <p className="text-center text-xs text-brand-muted">
+              {invitations.length} undangan tersimpan
+            </p>
+          )}
         </div>
       </section>
 
@@ -169,7 +143,7 @@ export default async function AccountPage({
               Undangan yang kamu buat
             </h2>
             <p className="mt-2 text-sm text-brand-muted sm:text-base">
-              Lanjutkan undangan yang masih draf atau lihat yang sudah online.
+              Kelola undangan dari template yang sudah kamu tambahkan.
             </p>
           </div>
           <Button
@@ -180,20 +154,16 @@ export default async function AccountPage({
           </Button>
         </div>
 
-        <InvitationList invitations={previewInvitations} />
-
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-3 text-sm sm:mt-9">
-          <p className="flex items-center gap-2 text-brand-muted">
-            <HeartIcon className="size-4 text-brand-primary" />
-            Undangan di atas menggunakan data contoh.
-          </p>
-          <Link
-            href="/#tema"
-            className="font-semibold text-brand-primary hover:underline motion-safe:transition-colors motion-safe:duration-200"
+        {invitations ? (
+          <InvitationList invitations={invitations} />
+        ) : (
+          <p
+            role="alert"
+            className="mt-6 rounded-2xl border border-brand-line bg-white p-5 text-sm text-destructive"
           >
-            Intip tema lainnya
-          </Link>
-        </div>
+            Undangan belum bisa dimuat. Muat ulang halaman untuk mencoba lagi.
+          </p>
+        )}
       </section>
     </div>
   );

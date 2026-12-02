@@ -1,3 +1,5 @@
+import type { InvitationAudio } from "./audio";
+
 export type InvitationPerson = {
   name: string;
   fullName: string;
@@ -38,6 +40,7 @@ export type InvitationData = {
   closing: { portrait: string; landscape: string };
   decoration: string;
   music?: string;
+  audio?: InvitationAudio;
   quote: { text: string; attribution: string };
   events: [InvitationEvent, ...InvitationEvent[]];
   hosts: { bride: string[]; groom: string[] };

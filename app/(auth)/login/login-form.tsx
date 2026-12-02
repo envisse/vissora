@@ -17,10 +17,11 @@ const labelStyle =
 
 const initialState: AuthFormState = {};
 
-export function LoginForm() {
+export function LoginForm({ returnPath }: { returnPath?: string }) {
   const [state, action, pending] = useActionState(signIn, initialState);
   return (
     <form action={action}>
+      {returnPath && <input type="hidden" name="next" value={returnPath} />}
       <Button
         type="button"
         variant="outline"

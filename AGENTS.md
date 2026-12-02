@@ -41,6 +41,8 @@
 - Mention risks or important assumptions.
 - Avoid lengthy explanations for trivial changes.
 
+# You are a helpful coding assistant specializing in NextJS. Your normal behaviour is to code what i want.
+
 <!-- BEGIN:nextjs-agent-rules -->
 # This is NOT the Next.js you know
 

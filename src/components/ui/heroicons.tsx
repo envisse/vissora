@@ -122,3 +122,43 @@ function OutlineIcon(props: IconProps) {
     />
   );
 }
+
+export function ComputerDesktopIcon(props: IconProps) {
+  return (
+    <OutlineIcon {...props}>
+      <path d="M9 17.25v1.5m6-1.5v1.5m-7.5 1.5h9M3 14.25h18M3.75 3.75h16.5c.414 0 .75.336.75.75v12c0 .414-.336.75-.75.75H3.75A.75.75 0 0 1 3 16.5v-12c0-.414.336-.75.75-.75Z" />
+    </OutlineIcon>
+  );
+}
+
+export function DevicePhoneMobileIcon(props: IconProps) {
+  return (
+    <OutlineIcon {...props}>
+      <path d="M10.5 19.5h3M8.25 2.25h7.5A2.25 2.25 0 0 1 18 4.5v15a2.25 2.25 0 0 1-2.25 2.25h-7.5A2.25 2.25 0 0 1 6 19.5v-15a2.25 2.25 0 0 1 2.25-2.25Z" />
+    </OutlineIcon>
+  );
+}
+
+export function CalendarIcon(props: IconProps) {
+  return (
+    <OutlineIcon {...props}>
+      <path d="M6.75 3v3m10.5-3v3M3.75 9h16.5m-15 12h13.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H5.25A1.5 1.5 0 0 0 3.75 6v13.5a1.5 1.5 0 0 0 1.5 1.5Z" />
+    </OutlineIcon>
+  );
+}
+
+export function PauseIcon(props: IconProps) {
+  return (
+    <OutlineIcon {...props}>
+      <path d="M15.75 5.25v13.5m-7.5-13.5v13.5" />
+    </OutlineIcon>
+  );
+}
+
+export function PlayIcon(props: IconProps) {
+  return (
+    <OutlineIcon {...props}>
+      <path d="M5.25 5.653c0-.856.917-1.398 1.667-.985l11.54 6.347a1.125 1.125 0 0 1 0 1.97L6.917 19.332a1.125 1.125 0 0 1-1.667-.985V5.653Z" />
+    </OutlineIcon>
+  );
+}

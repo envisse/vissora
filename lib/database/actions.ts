@@ -9,7 +9,12 @@ type Table = Readonly<{
 
 type RecordId = string | number;
 type RecordValues = Record<string, unknown>;
-type ListOptions = { offset?: number; limit?: number };
+type ListOptions = {
+  offset?: number;
+  limit?: number;
+  orderBy?: string;
+  ascending?: boolean;
+};
 
 async function getAuthenticatedClient() {
   const supabase = await createSupabaseServerClient();
@@ -26,7 +31,12 @@ async function getAuthenticatedClient() {
 export class Get {
   constructor(private readonly table: Table) {}
 
-  async list({ offset = 0, limit = 25 }: ListOptions = {}) {
+  async list({
+    offset = 0,
+    limit = 25,
+    orderBy = this.table.primaryKey,
+    ascending = true,
+  }: ListOptions = {}) {
     const end = offset + limit - 1;
 
     if (
@@ -40,11 +50,12 @@ export class Get {
     }
 
     const supabase = await getAuthenticatedClient();
-    return supabase
+    const query = supabase
       .from(this.table.name)
       .select()
-      .order(this.table.primaryKey)
-      .range(offset, end);
+      .order(orderBy, { ascending });
+    if (orderBy !== this.table.primaryKey) query.order(this.table.primaryKey);
+    return query.range(offset, end);
   }
 
   async byId(id: RecordId) {
