@@ -25,6 +25,14 @@ import {
 } from "@/src/components/floral/wildflower/schema";
 import { Template as Wildflower } from "@/src/components/floral/wildflower/Template";
 import {
+  Template as Cakrawala,
+  CakrawalaPreviewCard,
+  config as cakrawalaConfig,
+  demo as cakrawalaDemo,
+  formSchema as cakrawalaFormSchema,
+  schema as cakrawalaSchema,
+} from "@/src/components/minimalis/cakrawala";
+import {
   Template as IvoryLetter,
   IvoryLetterPreviewCard,
   config as ivoryConfig,
@@ -48,6 +56,14 @@ import {
   formSchema as kitetsuFormSchema,
   schema as kitetsuSchema,
 } from "@/src/components/minimalis/kitetsu";
+import {
+  Template as Lirih,
+  LirihPreviewCard,
+  config as lirihConfig,
+  demo as lirihDemo,
+  formSchema as lirihFormSchema,
+  schema as lirihSchema,
+} from "@/src/components/minimalis/lirih";
 import { config as midnightConfig } from "@/src/components/minimalis/midnight/config";
 import { demo as midnightDemo } from "@/src/components/minimalis/midnight/demo";
 import { MidnightPreviewCard } from "@/src/components/minimalis/midnight/preview-card";
@@ -56,6 +72,14 @@ import {
   schema as midnightSchema,
 } from "@/src/components/minimalis/midnight/schema";
 import { Template as Midnight } from "@/src/components/minimalis/midnight/Template";
+import {
+  Template as Teduh,
+  TeduhPreviewCard,
+  config as teduhConfig,
+  demo as teduhDemo,
+  formSchema as teduhFormSchema,
+  schema as teduhSchema,
+} from "@/src/components/minimalis/teduh";
 import { Template as SereneVows } from "@/src/components/minimalis/serene-vows/Template";
 import { SereneVowsPreviewCard } from "@/src/components/minimalis/serene-vows/preview-card";
 import { config as sereneConfig } from "@/src/components/minimalis/serene-vows/config";
@@ -141,6 +165,30 @@ const templateRegistry = [
     formSchema: jedaFormSchema,
     Template: JedaDiKota,
     PreviewCard: JedaDiKotaPreviewCard,
+  }),
+  defineTemplate({
+    config: cakrawalaConfig,
+    demo: cakrawalaDemo,
+    schema: cakrawalaSchema,
+    formSchema: cakrawalaFormSchema,
+    Template: Cakrawala,
+    PreviewCard: CakrawalaPreviewCard,
+  }),
+  defineTemplate({
+    config: teduhConfig,
+    demo: teduhDemo,
+    schema: teduhSchema,
+    formSchema: teduhFormSchema,
+    Template: Teduh,
+    PreviewCard: TeduhPreviewCard,
+  }),
+  defineTemplate({
+    config: lirihConfig,
+    demo: lirihDemo,
+    schema: lirihSchema,
+    formSchema: lirihFormSchema,
+    Template: Lirih,
+    PreviewCard: LirihPreviewCard,
   }),
   defineTemplate({
     config: midnightConfig,

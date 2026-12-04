@@ -1,10 +1,13 @@
 import { config as sakura } from "@/src/components/floral/under-the-sakura/config";
 import { config as wildflower } from "@/src/components/floral/wildflower/config";
+import { config as cakrawala } from "@/src/components/minimalis/cakrawala/config";
 import { config as ivoryLetter } from "@/src/components/minimalis/ivory-letter/config";
 import { config as jedaDiKota } from "@/src/components/minimalis/jeda-di-kota/config";
 import { config as kitetsu } from "@/src/components/minimalis/kitetsu/config";
+import { config as lirih } from "@/src/components/minimalis/lirih/config";
 import { config as midnight } from "@/src/components/minimalis/midnight/config";
 import { config as sereneVows } from "@/src/components/minimalis/serene-vows/config";
+import { config as teduh } from "@/src/components/minimalis/teduh/config";
 import { config as gapuraSenja } from "@/src/components/tradisional/gapura-senja/config";
 import { config as larasKeraton } from "@/src/components/tradisional/laras-keraton/config";
 import { config as redSilkVow } from "@/src/components/tradisional/the-red-silk-vow/config";
@@ -32,6 +35,9 @@ export const editorThemes = [
   { ...ivoryLetter, paper: "#f7f3eb", ink: "#464439", accent: "#816749" },
   { ...kitetsu, paper: "#f3eee4", ink: "#34372d", accent: "#82623d" },
   { ...jedaDiKota, paper: "#f3eee5", ink: "#231f1b", accent: "#665b50" },
+  { ...cakrawala, paper: "#07131f", ink: "#e6f1fb", accent: "#a9d0ee" },
+  { ...teduh, paper: "#0e110d", ink: "#e3e8d8", accent: "#9caa8f" },
+  { ...lirih, paper: "#0c0b0a", ink: "#efe6d6", accent: "#c9b08e" },
   { ...midnight, paper: "#101928", ink: "#f7f5ed", accent: "#bbc9e0" },
   { ...larasKeraton, paper: "#241b17", ink: "#f7edda", accent: "#e2ba78" },
   { ...wildflower, paper: "#f8f3e5", ink: "#263621", accent: "#354b30" },

@@ -1,0 +1,1660 @@
+/*
+  Cakrawala — elegan, foto penuh, satu nuansa biru langit pucat.
+  Cakrawala: garis tempat langit bertemu bumi. Sampul terangkat menembus
+  awan, tiap halaman diberi garis cakrawala bermatahari kecil, navigasi
+  berupa altimeter di kiri. Playfair Display miring + Outfit.
+*/
+.template {
+  color-scheme: dark;
+  --tone: #e6f1fb;
+  --tone-soft: rgb(230 241 251 / 0.78);
+  --tone-line: rgb(230 241 251 / 0.3);
+  --sky: #a9d0ee;
+  --ink: #07131f;
+  --display: var(--cakrawala-display), "Playfair Display", Didot, Georgia, serif;
+  --sans: var(--cakrawala-sans), "Outfit", system-ui, sans-serif;
+  --arabic: var(--cakrawala-arabic), "Amiri", serif;
+  --st: env(safe-area-inset-top, 0px);
+  --sb: env(safe-area-inset-bottom, 0px);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #000;
+  color: var(--tone);
+  font: 300 15px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+.template :global(*),
+.template :global(*::before),
+.template :global(*::after) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.template :global([hidden]) {
+  display: none !important;
+}
+.template :global(img),
+.template :global(video),
+.template :global(svg),
+.template :global(canvas) {
+  display: block;
+}
+.template :global(button),
+.template :global(input),
+.template :global(textarea) {
+  font: inherit;
+  color: inherit;
+}
+.template :global(a) {
+  color: inherit;
+}
+.template :global(:focus-visible) {
+  outline: 2px solid var(--tone);
+  outline-offset: 3px;
+}
+
+/* Kolom aplikasi */
+.template :global(.app) {
+  position: relative;
+  max-width: 480px;
+  height: 100%;
+  margin: 0 auto;
+  background: var(--ink);
+  overflow: hidden;
+}
+.template :global(.snap) {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.template :global(.snap::-webkit-scrollbar) {
+  display: none;
+}
+.template :global(.sec) {
+  position: relative;
+  height: 100%;
+  min-height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding: 0 34px calc(56px + var(--sb)) 46px;
+}
+.template :global(.sec.tall) {
+  height: auto;
+  padding-top: calc(76px + var(--st));
+}
+.template :global(.sec.center) {
+  justify-content: center;
+  padding-bottom: 0;
+}
+
+/* Lapisan visual */
+.template :global(.bg),
+.template :global(.ly),
+.template :global(.sc-n),
+.template :global(.sc-w),
+.template :global(.bg > video),
+.template :global(.bg > canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.template :global(.bg) {
+  z-index: 0;
+  background: #163a5c;
+}
+.template :global(.bg img),
+.template :global(.ly img),
+.template :global(.bg > video) {
+  object-fit: cover;
+}
+.template :global(.sc-n svg),
+.template :global(.sc-w svg) {
+  width: 100%;
+  height: 100%;
+}
+.template :global(.sc-w) {
+  display: none;
+}
+.template :global(.sec::after) {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgb(0 0 0 / 0.6) 0%,
+    rgb(0 0 0 / 0.24) 30%,
+    rgb(0 0 0 / 0) 52%
+  );
+}
+.template :global(.sec.dim::after) {
+  background: linear-gradient(
+    to top,
+    rgb(0 0 0 / 0.74) 0%,
+    rgb(0 0 0 / 0.46) 55%,
+    rgb(0 0 0 / 0.16) 100%
+  );
+}
+.template :global(.sec.mid::after) {
+  background: rgb(7 19 31 / 0.4);
+}
+.template :global(.in) {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+}
+
+/* Navigasi altimeter di kiri */
+.template :global(.alt) {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  z-index: 16;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  transition: opacity 0.6s;
+}
+.template :global(.alt .tks) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.template :global(.alt .tks::before) {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--tone-line);
+}
+.template :global(.alt button) {
+  position: relative;
+  width: 26px;
+  height: 20px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.template :global(.alt button i) {
+  display: block;
+  width: 7px;
+  height: 1px;
+  background: var(--tone-soft);
+  transition: width 0.5s;
+}
+.template :global(.alt button[aria-current] i) {
+  width: 14px;
+  background: var(--tone);
+}
+.template :global(.alt .sun) {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow:
+    0 0 0 4px rgb(230 241 251 / 0.16),
+    0 0 18px rgb(169 208 238 / 0.9);
+  transition: transform 0.7s cubic-bezier(0.4, 0.1, 0.2, 1);
+  pointer-events: none;
+}
+.template :global(.alt .lab) {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--tone-soft);
+  white-space: nowrap;
+  min-height: 90px;
+  animation: cakrawala-fade 0.6s ease both;
+}
+.template :global(.mono) {
+  position: absolute;
+  top: calc(20px + var(--st));
+  right: 22px;
+  z-index: 16;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 19px;
+  transition: opacity 0.6s;
+}
+.template :global([data-hide]) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Tipografi */
+.template :global(.lbl) {
+  font-size: 11.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--tone-soft);
+}
+.template :global(.name) {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(42px, 12vw, 58px);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.template :global(.name .amp) {
+  display: block;
+  font-size: 0.5em;
+  font-style: normal;
+  color: var(--sky);
+  margin: 2px 0;
+}
+.template :global(.name.row .amp) {
+  display: inline-block;
+  margin: 0 0.14em;
+}
+.template :global(.h2) {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(34px, 10vw, 42px);
+  line-height: 1.08;
+  margin: 6px 0 12px;
+}
+.template :global(.p) {
+  font-size: 14px;
+  color: var(--tone-soft);
+  max-width: 33ch;
+  margin: 0 auto;
+}
+.template :global(.p.lead) {
+  margin-bottom: 18px;
+}
+.template :global(.p.deadline) {
+  margin-bottom: 10px;
+}
+
+/* Garis cakrawala dengan matahari kecil */
+.template :global(.hz) {
+  position: relative;
+  display: block;
+  width: min(220px, 70%);
+  height: 14px;
+  margin: 16px auto;
+}
+.template :global(.hz::before) {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--tone) 30%,
+    var(--tone) 70%,
+    transparent
+  );
+}
+.template :global(.hz::after) {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 7px;
+  margin-left: -7px;
+  margin-top: -7px;
+  border-radius: 14px 14px 0 0;
+  background: var(--tone);
+  box-shadow: 0 0 16px rgb(169 208 238 / 0.9);
+}
+.template :global([data-on] .hz::before) {
+  animation: cakrawala-horizon 1.6s ease both;
+}
+
+.template :global(.link) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1px solid var(--tone-line);
+  background: none;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.template :global(.link:hover) {
+  border-color: var(--tone);
+}
+.template :global(.btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 26px;
+  border: 1px solid var(--tone);
+  border-radius: 999px;
+  background: var(--tone);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: none;
+  cursor: pointer;
+}
+.template :global(.btn.ghost) {
+  background: rgb(7 19 31 / 0.25);
+  color: var(--tone);
+  border-color: var(--tone-line);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.template :global(.btn.maps) {
+  margin-top: 18px;
+}
+.template :global(svg.i) {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+/* Animasi masuk */
+.template :global(.rv) {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 1.2s ease,
+    transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.template :global([data-on] .rv) {
+  opacity: 1;
+  transform: none;
+}
+.template :global([data-on] .rv:nth-child(2)) {
+  transition-delay: 0.12s;
+}
+.template :global([data-on] .rv:nth-child(3)) {
+  transition-delay: 0.24s;
+}
+.template :global([data-on] .rv:nth-child(4)) {
+  transition-delay: 0.36s;
+}
+.template :global([data-on] .rv:nth-child(5)) {
+  transition-delay: 0.48s;
+}
+.template :global([data-on] .rv:nth-child(6)) {
+  transition-delay: 0.6s;
+}
+.template :global([data-on] .rv:nth-child(7)) {
+  transition-delay: 0.72s;
+}
+
+/* 1. Sampul pembuka: terangkat menembus awan */
+.template :global(.opening) {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  transition: transform 1.7s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.template :global(.opening .sec) {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  min-height: 0;
+  padding-left: 34px;
+  padding-bottom: calc(13svh + var(--sb));
+}
+.template :global(.opening .sec::after) {
+  background: linear-gradient(
+    to top,
+    rgb(7 19 31 / 0.72) 0%,
+    rgb(7 19 31 / 0.44) 42%,
+    rgb(7 19 31 / 0) 68%
+  );
+}
+.template :global(.opening[data-gone]) {
+  transform: translateY(-104%);
+  pointer-events: none;
+}
+.template :global(.clouds) {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -2px;
+  height: 24%;
+  opacity: 0.5;
+  z-index: 2;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top, #000 55%, transparent);
+  mask-image: linear-gradient(to top, #000 55%, transparent);
+  transition:
+    transform 1.7s cubic-bezier(0.7, 0, 0.2, 1),
+    opacity 1.7s;
+}
+.template :global(.clouds.b) {
+  height: 16%;
+  opacity: 0.4;
+}
+.template :global(.opening[data-gone] .clouds.a) {
+  transform: translate(-18%, 30%);
+  opacity: 0;
+}
+.template :global(.opening[data-gone] .clouds.b) {
+  transform: translate(18%, 30%);
+  opacity: 0;
+}
+.template :global(.guest) {
+  margin: 0 0 22px;
+}
+.template :global(.guest b) {
+  display: block;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.25;
+  margin-top: 4px;
+}
+.template :global(.open-ring) {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  border: 1px solid var(--tone-line);
+  background: rgb(7 19 31 / 0.42);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.template :global(.open-ring::before) {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1px solid var(--tone-line);
+  animation: cakrawala-pulse 2.8s ease-out infinite;
+}
+.template :global(.open-ring span) {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+
+/* 2. Hero: 3 foto fade + zoom pelan */
+.template :global(.fade .ly) {
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+.template :global(.fade .ly.show) {
+  opacity: 1;
+}
+.template :global(.hero .ly) {
+  transform: scale(1.02);
+}
+.template :global(.hero .ly.show) {
+  animation: cakrawala-ken-burns 9s ease-out both;
+}
+.template :global(.ayat) {
+  font-family: var(--arabic);
+  font-size: 19px;
+  line-height: 1.9;
+  direction: rtl;
+  max-width: 32ch;
+  margin: 0 auto 6px;
+}
+.template :global(.quote) {
+  font-size: 13.5px;
+  color: var(--tone-soft);
+  max-width: 34ch;
+  margin: 0 auto;
+}
+.template :global(.quote .src) {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--tone);
+}
+.template :global(.hdots) {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 16px;
+}
+.template :global(.hdots i) {
+  width: 18px;
+  height: 2px;
+  background: var(--tone-line);
+  transition:
+    background 0.6s,
+    width 0.6s;
+}
+.template :global(.hdots i[data-active]) {
+  width: 30px;
+  background: var(--tone);
+}
+.template :global(.cue) {
+  position: absolute;
+  left: 50%;
+  bottom: calc(14px + var(--sb));
+  z-index: 3;
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(var(--tone), transparent);
+  animation: cakrawala-cue 2.2s ease-in-out infinite;
+}
+
+/* 3. Kisah: penggaris cakrawala */
+.template :global(.stx) {
+  position: relative;
+  min-height: 150px;
+  display: grid;
+  align-items: end;
+}
+.template :global(.st) {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.7s,
+    transform 0.7s;
+  pointer-events: none;
+}
+.template :global(.st[data-active]) {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.template :global(.st h3) {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+.template :global(.ruler) {
+  position: relative;
+  margin: 24px -6px 0;
+  height: 64px;
+}
+.template :global(.ruler::before) {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22px;
+  height: 1px;
+  background: var(--tone-line);
+}
+.template :global(.ruler .tick) {
+  position: absolute;
+  top: 18px;
+  width: 1px;
+  height: 9px;
+  background: var(--tone-line);
+}
+.template :global(.ruler .tick.minor) {
+  top: 20px;
+  height: 5px;
+}
+.template :global(.ruler button) {
+  position: absolute;
+  top: 0;
+  height: 64px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 2px;
+  font-family: var(--display);
+  font-size: 18px;
+  color: var(--tone-soft);
+  transition: color 0.5s;
+}
+.template :global(.ruler button[aria-selected="true"]) {
+  color: var(--tone);
+}
+.template :global(.ruler .sun) {
+  position: absolute;
+  top: 22px;
+  width: 20px;
+  height: 10px;
+  margin: -10px 0 0 -10px;
+  border-radius: 20px 20px 0 0;
+  background: var(--tone);
+  box-shadow: 0 0 22px rgb(169 208 238 / 0.95);
+  transition: left 0.8s cubic-bezier(0.4, 0.1, 0.2, 1);
+}
+
+/* 4-5. Mempelai: inisial besar bergaris */
+.template :global(.person .in) {
+  padding-top: 40px;
+}
+.template :global(.ini) {
+  position: absolute;
+  left: 50%;
+  bottom: 58%;
+  transform: translateX(-50%);
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(190px, 58vw, 260px);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(230 241 251 / 0.42);
+  pointer-events: none;
+  z-index: -1;
+}
+.template :global([data-on] .ini) {
+  animation: cakrawala-initial 2.4s ease both;
+}
+.template :global(.last) {
+  display: block;
+  font-size: 0.46em;
+  font-style: normal;
+  color: var(--tone-soft);
+  margin-top: 8px;
+  font-family: var(--sans);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+}
+.template :global(.parent) {
+  margin: 4px auto 8px;
+}
+
+/* 6. Hitung mundur: empat cincin */
+.template :global(.cd) {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 3vw, 16px);
+  margin: 20px auto 18px;
+}
+.template :global(.cdu) {
+  position: relative;
+  width: clamp(66px, 18vw, 84px);
+  aspect-ratio: 1;
+}
+.template :global(.cdu svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.template :global(.cdu circle) {
+  fill: none;
+  stroke-width: 1.3;
+}
+.template :global(.cdu .tr) {
+  stroke: var(--tone-line);
+}
+.template :global(.cdu .pr) {
+  stroke: var(--tone);
+  stroke-linecap: round;
+  stroke-dasharray: 283;
+  transition: stroke-dashoffset 0.8s ease;
+}
+.template :global(.cdu div) {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  line-height: 1;
+}
+.template :global(.cdu b) {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(24px, 7vw, 30px);
+  font-variant-numeric: tabular-nums;
+}
+.template :global(.cdu small) {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tone-soft);
+  margin-top: 5px;
+}
+.template :global(.date) {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+/* 7. Jadwal: gapura */
+.template :global(.gate) {
+  position: relative;
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 56px 14px 20px;
+  border: 1px solid var(--tone-line);
+  border-radius: 160px 160px 0 0;
+  background: rgb(7 19 31 / 0.32);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.template :global(.gate::before) {
+  content: "";
+  position: absolute;
+  inset: 7px 7px 0;
+  border: 1px solid var(--tone-line);
+  border-bottom: 0;
+  border-radius: 153px 153px 0 0;
+  pointer-events: none;
+}
+.template :global(.gate .sunrise) {
+  position: absolute;
+  left: 50%;
+  top: -1px;
+  width: 44px;
+  height: 22px;
+  margin-left: -22px;
+  border-radius: 0 0 44px 44px;
+  border: 1px solid var(--tone-line);
+  border-top: 0;
+}
+.template :global(.dn) {
+  font-size: 11.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--tone-soft);
+}
+.template :global(.dd) {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 74px;
+  line-height: 0.95;
+}
+.template :global(.dm) {
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+.template :global(.evs) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--tone-line);
+  border-bottom: 1px solid var(--tone-line);
+}
+.template :global(.ev) {
+  padding: 14px 4px;
+}
+.template :global(.ev + .ev) {
+  border-left: 1px solid var(--tone-line);
+}
+.template :global(.ev h3) {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 25px;
+  line-height: 1.1;
+}
+.template :global(.ev p) {
+  font-size: 13px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  margin-top: 4px;
+  color: var(--tone-soft);
+}
+.template :global(.venue) {
+  padding-top: 14px;
+}
+.template :global(.venue h4) {
+  font-weight: 400;
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+
+/* 8. RSVP */
+.template :global(form) {
+  display: grid;
+  gap: 14px;
+  max-width: 340px;
+  margin: 0 auto;
+  text-align: left;
+}
+.template :global(.f) {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 2px;
+  font-size: 16px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--tone-line);
+  border-radius: 0;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.template :global(.f::placeholder) {
+  color: rgb(230 241 251 / 0.6);
+}
+.template :global(.f:focus) {
+  border-color: var(--tone);
+}
+.template :global(textarea.f) {
+  min-height: 76px;
+  resize: none;
+}
+.template :global(.att) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  border: 0;
+  margin-top: 4px;
+}
+.template :global(.att legend) {
+  margin-bottom: 8px;
+}
+.template :global(.att label) {
+  position: relative;
+  cursor: pointer;
+}
+.template :global(.att input) {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+}
+.template :global(.att span) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  border: 1px solid var(--tone-line);
+  border-radius: 4px;
+  font-size: 14px;
+  transition: 0.3s;
+  background: rgb(7 19 31 / 0.25);
+}
+.template :global(.att span::before) {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--tone-soft);
+  transition: 0.3s;
+}
+.template :global(.att input:checked + span) {
+  border-color: var(--tone);
+}
+.template :global(.att input:checked + span::before) {
+  background: var(--tone);
+  border-color: var(--tone);
+  box-shadow: 0 0 10px var(--sky);
+}
+.template :global(.att input:focus-visible + span) {
+  outline: 2px solid var(--tone);
+  outline-offset: 3px;
+}
+.template :global(form .btn) {
+  width: 100%;
+  border-radius: 4px;
+  margin-top: 4px;
+}
+.template :global(.note) {
+  font-size: 13px;
+  color: var(--tone-soft);
+  min-height: 20px;
+  text-align: center;
+}
+.template :global(.wishes) {
+  position: relative;
+  max-width: 340px;
+  margin: 6px auto 0;
+  min-height: 92px;
+  text-align: center;
+}
+.template :global(.wish) {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s;
+  font-size: 14px;
+  color: var(--tone-soft);
+}
+.template :global(.wish[data-active]) {
+  opacity: 1;
+}
+.template :global(.wish q) {
+  display: block;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--tone);
+  quotes: "“" "”";
+}
+.template :global(.wish b) {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+.template :global(.wh) {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tone-soft);
+  margin-top: 14px;
+}
+
+/* 9. Dompet digital: kartu langit */
+.template :global(.tabs) {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--tone-line);
+  border-radius: 999px;
+  margin: 0 auto 16px;
+  background: rgb(7 19 31 / 0.3);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.template :global(.tabs button) {
+  min-height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.3s;
+}
+.template :global(.tabs button[aria-selected="true"]) {
+  background: var(--tone);
+  color: var(--ink);
+}
+.template :global(.tix) {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin: 0 -34px 0 -46px;
+  padding: 6px 34px 18px 46px;
+}
+.template :global(.tix::-webkit-scrollbar) {
+  display: none;
+}
+.template :global(.cc) {
+  position: relative;
+  flex: 0 0 min(84%, 320px);
+  aspect-ratio: 1.586;
+  scroll-snap-align: center;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 16px 18px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #f4f9fe;
+  background:
+    radial-gradient(
+      60% 40% at 18% 78%,
+      rgb(255 255 255 / 0.34),
+      transparent 70%
+    ),
+    radial-gradient(
+      45% 28% at 70% 88%,
+      rgb(255 255 255 / 0.26),
+      transparent 70%
+    ),
+    radial-gradient(
+      40% 24% at 88% 30%,
+      rgb(255 255 255 / 0.16),
+      transparent 70%
+    ),
+    linear-gradient(165deg, #164a7f 0%, #3f7fbb 52%, #9cc8ea 100%);
+  border: 1px solid rgb(230 241 251 / 0.4);
+  box-shadow:
+    0 18px 38px rgb(0 0 0 / 0.45),
+    inset 0 1px 0 rgb(255 255 255 / 0.35);
+  transition:
+    transform 0.5s,
+    opacity 0.5s;
+  opacity: 0.55;
+  transform: scale(0.94);
+  cursor: pointer;
+}
+.template :global(.cc[data-active]) {
+  opacity: 1;
+  transform: none;
+  cursor: default;
+}
+.template :global(.cc::before) {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 48%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 255 255 / 0.55) 25%,
+    rgb(255 255 255 / 0.55) 75%,
+    transparent
+  );
+}
+.template :global(.cc::after) {
+  content: "";
+  position: absolute;
+  right: 20%;
+  top: 48%;
+  width: 26px;
+  height: 13px;
+  margin-top: -13px;
+  border-radius: 26px 26px 0 0;
+  background: rgb(255 255 255 / 0.75);
+  box-shadow: 0 0 22px rgb(255 255 255 / 0.8);
+}
+.template :global(.cc > *) {
+  position: relative;
+  z-index: 1;
+}
+.template :global(.cc .top) {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.template :global(.logo) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(7 19 31 / 0.2);
+}
+.template :global(.logo b) {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.template :global(.logo i) {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.template :global(.cc .kind) {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.9;
+  text-align: right;
+}
+.template :global(.cc .nfc) {
+  width: 22px;
+  height: 22px;
+  opacity: 0.85;
+  margin: 4px 0 0 auto;
+}
+.template :global(.cc .chip) {
+  width: 40px;
+  height: 30px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #f4f9fe, #a9c9e6);
+  position: relative;
+  box-shadow: inset 0 0 0 1px rgb(13 42 71 / 0.2);
+}
+.template :global(.cc .chip::after) {
+  content: "";
+  position: absolute;
+  inset: 0 13px;
+  border-left: 1px solid rgb(13 42 71 / 0.3);
+  border-right: 1px solid rgb(13 42 71 / 0.3);
+}
+.template :global(.cc .n) {
+  font-size: clamp(17px, 5.2vw, 21px);
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-weight: 400;
+  text-shadow: 0 1px 2px rgb(7 19 31 / 0.35);
+}
+.template :global(.cc .bot) {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+}
+.template :global(.cc .owner) {
+  min-width: 0;
+}
+.template :global(.cc small) {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.template :global(.cc .own) {
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px rgb(7 19 31 / 0.35);
+}
+.template :global(.copy) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid rgb(255 255 255 / 0.55);
+  border-radius: 20px;
+  background: rgb(7 19 31 / 0.32);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: #f4f9fe;
+  font-size: 12px;
+  cursor: pointer;
+  flex: none;
+}
+
+/* 10. Galeri: foto penuh + strip film */
+.template :global(#galeri) {
+  padding-bottom: calc(30px + var(--sb));
+}
+.template :global(.gcount) {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--tone-soft);
+  margin-top: -6px;
+}
+.template :global(.strip) {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 18px -34px 0 -46px;
+  padding: 4px 34px 4px 46px;
+  scroll-snap-type: x proximity;
+}
+.template :global(.strip::-webkit-scrollbar) {
+  display: none;
+}
+.template :global(.strip button) {
+  position: relative;
+  flex: 0 0 58px;
+  height: 76px;
+  border: 0;
+  padding: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #163a5c;
+  opacity: 0.5;
+  outline: 1px solid transparent;
+  outline-offset: 2px;
+  transition:
+    opacity 0.4s,
+    outline-color 0.4s;
+  scroll-snap-align: center;
+}
+.template :global(.strip button[aria-current]) {
+  opacity: 1;
+  outline-color: var(--tone);
+}
+.template :global(.gbar) {
+  height: 2px;
+  background: var(--tone-line);
+  max-width: 200px;
+  margin: 14px auto 0;
+  overflow: hidden;
+}
+.template :global(.gbar i) {
+  display: block;
+  height: 100%;
+  background: var(--tone);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.template :global(.gbar i.run) {
+  animation: cakrawala-gallery-bar 5s linear both;
+}
+
+/* 11. Penutup */
+.template :global(.closing-name) {
+  margin-top: 8px;
+}
+.template :global(.credit) {
+  margin-top: 24px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--tone-soft);
+}
+.template :global(.toast) {
+  position: absolute;
+  left: 50%;
+  bottom: calc(28px + var(--sb));
+  transform: translate(-50%, 20px);
+  z-index: 90;
+  background: var(--tone);
+  color: var(--ink);
+  padding: 10px 18px;
+  border-radius: 22px;
+  font-size: 13px;
+  opacity: 0;
+  transition: 0.4s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.template :global(.toast[data-show]) {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@keyframes cakrawala-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes cakrawala-horizon {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes cakrawala-pulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+@keyframes cakrawala-ken-burns {
+  from {
+    transform: scale(1.14);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
+@keyframes cakrawala-initial {
+  from {
+    opacity: 0;
+    letter-spacing: 0.2em;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0;
+  }
+}
+@keyframes cakrawala-gallery-bar {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes cakrawala-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* ===== Layout web (layar >= 900px) ===== */
+@media (min-width: 900px) {
+  .template :global(.app) {
+    max-width: none;
+  }
+  .template :global(.sc-n) {
+    display: none;
+  }
+  .template :global(.sc-w),
+  .template :global(.strip .sc-n) {
+    display: block;
+  }
+  .template :global(.sec) {
+    padding: 0 8vw calc(9vh + var(--sb));
+  }
+  .template :global(.opening .sec) {
+    padding: 0 8vw calc(16vh + var(--sb));
+  }
+  .template :global(.sec.tall) {
+    height: 100%;
+    padding-top: 110px;
+  }
+  .template :global(.alt) {
+    left: 30px;
+  }
+  .template :global(.mono) {
+    top: 32px;
+    right: 44px;
+    font-size: 24px;
+  }
+  .template :global(.in) {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .template :global(.name) {
+    font-size: clamp(72px, 7vw, 118px);
+  }
+  .template :global(.name .amp) {
+    display: inline-block;
+    margin: 0 0.16em;
+  }
+  .template :global(.h2) {
+    font-size: clamp(46px, 4vw, 62px);
+  }
+  .template :global(.p) {
+    font-size: 15px;
+    max-width: 54ch;
+  }
+  .template :global(.quote) {
+    font-size: 15px;
+    max-width: 62ch;
+  }
+  .template :global(.ayat) {
+    font-size: 22px;
+    max-width: none;
+  }
+  .template :global(.hz) {
+    width: 320px;
+  }
+
+  /* Kisah: penggaris lebar */
+  .template :global(#kisah .in) {
+    max-width: 900px;
+  }
+  .template :global(.st h3) {
+    font-size: 34px;
+  }
+  .template :global(.ruler) {
+    margin: 34px auto 0;
+    max-width: 760px;
+  }
+
+  /* Mempelai: inisial raksasa di samping, pria kiri, wanita kanan */
+  .template :global(.person .in) {
+    text-align: left;
+    padding-left: min(30vw, 380px);
+  }
+  .template :global(.person .p) {
+    margin-left: 0;
+  }
+  .template :global(.ini) {
+    left: 0;
+    bottom: 0;
+    transform: none;
+    font-size: clamp(260px, 26vw, 400px);
+  }
+  .template :global(#wanita .in) {
+    text-align: right;
+    padding-left: 0;
+    padding-right: min(30vw, 380px);
+  }
+  .template :global(#wanita .ini) {
+    left: auto;
+    right: 0;
+  }
+  .template :global(#wanita .p) {
+    margin-right: 0;
+    margin-left: auto;
+  }
+  .template :global(#pria .bg img),
+  .template :global(#wanita .bg img) {
+    object-position: 50% 12%;
+  }
+  .template :global(#pria::after) {
+    background: linear-gradient(
+      to right,
+      rgb(7 19 31 / 0.7) 0%,
+      rgb(7 19 31 / 0.35) 38%,
+      rgb(7 19 31 / 0) 60%
+    );
+  }
+  .template :global(#wanita::after) {
+    background: linear-gradient(
+      to left,
+      rgb(7 19 31 / 0.7) 0%,
+      rgb(7 19 31 / 0.35) 38%,
+      rgb(7 19 31 / 0) 60%
+    );
+  }
+
+  /* Hitung mundur */
+  .template :global(.cdu) {
+    width: clamp(110px, 10vw, 150px);
+  }
+  .template :global(.cd) {
+    gap: 34px;
+  }
+  .template :global(.cdu b) {
+    font-size: clamp(40px, 3.6vw, 56px);
+  }
+  .template :global(.cdu small) {
+    font-size: 12px;
+  }
+  .template :global(.date) {
+    font-size: 24px;
+  }
+
+  /* Jadwal: gapura lebar */
+  .template :global(.gate) {
+    max-width: 720px;
+    padding: 96px 72px 34px;
+    border-radius: 360px 360px 0 0;
+  }
+  .template :global(.gate::before) {
+    inset: 10px 10px 0;
+    border-radius: 350px 350px 0 0;
+  }
+  .template :global(.dd) {
+    font-size: 118px;
+  }
+  .template :global(.dm) {
+    font-size: 17px;
+    margin-bottom: 24px;
+  }
+  .template :global(.ev) {
+    padding: 22px 20px;
+  }
+  .template :global(.ev h3) {
+    font-size: 40px;
+  }
+  .template :global(.ev p) {
+    font-size: 15px;
+  }
+  .template :global(.venue) {
+    padding-top: 20px;
+  }
+  .template :global(.venue h4) {
+    font-size: 18px;
+  }
+
+  /* RSVP: formulir kiri, ucapan kanan */
+  .template :global(#rsvp .in) {
+    display: grid;
+    grid-template-columns: minmax(0, 420px) minmax(0, 420px);
+    justify-content: center;
+    column-gap: 100px;
+    align-items: center;
+    text-align: left;
+  }
+  .template :global(#rsvp .head) {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-bottom: 26px;
+  }
+  .template :global(#rsvp form) {
+    max-width: none;
+    margin: 0;
+  }
+  .template :global(#rsvp .wbox) {
+    text-align: center;
+  }
+  .template :global(.wishes) {
+    min-height: 140px;
+  }
+  .template :global(.wish q) {
+    font-size: 20px;
+  }
+
+  /* Tanda kasih: semua kartu berjajar */
+  .template :global(.tabs) {
+    display: none;
+  }
+  .template :global(.tix) {
+    max-width: 1140px;
+    justify-content: center;
+    gap: 28px;
+    margin: 0 auto;
+    padding: 6px 0 10px;
+    overflow: visible;
+  }
+  .template :global(.cc),
+  .template :global(.cc[data-active]) {
+    flex: 0 1 340px;
+    opacity: 1;
+    transform: none;
+    cursor: default;
+  }
+  .template :global(.cc:hover) {
+    transform: translateY(-6px);
+  }
+
+  /* Galeri: strip lebih besar */
+  .template :global(.strip) {
+    justify-content: center;
+    margin: 22px 0 0;
+    padding: 4px;
+  }
+  .template :global(.strip button) {
+    flex-basis: 84px;
+    height: 108px;
+  }
+}
+@media (min-width: 900px) and (max-height: 780px) {
+  .template :global(.gate) {
+    padding-top: 64px;
+  }
+  .template :global(.dd) {
+    font-size: 86px;
+  }
+  .template :global(.ev) {
+    padding: 14px 20px;
+  }
+  .template :global(.ev h3) {
+    font-size: 32px;
+  }
+  .template :global(.name) {
+    font-size: clamp(60px, 6vw, 100px);
+  }
+  .template :global(.cdu) {
+    width: 110px;
+  }
+}
+@media (max-width: 899px) and (max-height: 700px) {
+  .template :global(.gate) {
+    padding-top: 40px;
+  }
+  .template :global(.dd) {
+    font-size: 56px;
+  }
+  .template :global(.ev) {
+    padding: 10px 4px;
+  }
+  .template :global(.ev h3) {
+    font-size: 22px;
+  }
+  .template :global(.ini) {
+    font-size: 170px;
+  }
+  .template :global(.stx) {
+    min-height: 130px;
+  }
+  .template :global(.cdu) {
+    width: 62px;
+  }
+  .template :global(.cdu b) {
+    font-size: 22px;
+  }
+  .template :global(.strip button) {
+    flex-basis: 48px;
+    height: 62px;
+  }
+}
+@media (min-width: 481px) and (max-width: 899px) {
+  .template :global(.app) {
+    box-shadow: 0 0 80px rgb(0 0 0 / 0.6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .template :global(.rv),
+  .template :global(.fade .ly),
+  .template :global(.opening),
+  .template :global(.clouds),
+  .template :global(.st),
+  .template :global(.cc) {
+    transition: none !important;
+    transform: none;
+  }
+  .template :global(.hero .ly.show),
+  .template :global(.open-ring::before),
+  .template :global(.cue),
+  .template :global([data-on] .ini),
+  .template :global([data-on] .hz::before),
+  .template :global(.gbar i.run) {
+    animation: none;
+  }
+}

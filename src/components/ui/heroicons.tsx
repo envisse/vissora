@@ -108,6 +108,71 @@ export function SpeakerXMarkIcon(props: IconProps) {
   );
 }
 
+export function EnvelopeIcon(props: IconProps) {
+  return (
+    <OutlineIcon {...props}>
+      <path d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+    </OutlineIcon>
+  );
+}
+
+export function MapPinIcon(props: IconProps) {
+  return (
+    <OutlineIcon {...props}>
+      <path d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+      <path d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+    </OutlineIcon>
+  );
+}
+
+export function ChevronLeftIcon(props: IconProps) {
+  return (
+    <OutlineIcon {...props}>
+      <path d="M15.75 19.5 8.25 12l7.5-7.5" />
+    </OutlineIcon>
+  );
+}
+
+export function ChevronRightIcon(props: IconProps) {
+  return (
+    <OutlineIcon {...props}>
+      <path d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+    </OutlineIcon>
+  );
+}
+
+export function AtSymbolIcon(props: IconProps) {
+  return (
+    <OutlineIcon {...props}>
+      <path d="M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Zm0 0c0 1.657 1.007 3 2.25 3S21 13.657 21 12a9 9 0 1 0-2.636 6.364M16.5 12V8.25" />
+    </OutlineIcon>
+  );
+}
+
+export function ArrowUpIcon(props: IconProps) {
+  return (
+    <OutlineIcon {...props}>
+      <path d="M4.5 10.5 12 3m0 0 7.5 7.5M12 3v18" />
+    </OutlineIcon>
+  );
+}
+
+export function DocumentDuplicateIcon(props: IconProps) {
+  return (
+    <OutlineIcon {...props}>
+      <path d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75" />
+    </OutlineIcon>
+  );
+}
+
+export function SignalIcon(props: IconProps) {
+  return (
+    <OutlineIcon {...props}>
+      <path d="M9.348 14.652a3.75 3.75 0 0 1 0-5.304m5.304 0a3.75 3.75 0 0 1 0 5.304m-7.425 2.121a6.75 6.75 0 0 1 0-9.546m9.546 0a6.75 6.75 0 0 1 0 9.546M5.106 18.894c-3.808-3.807-3.808-9.98 0-13.788m13.788 0c3.808 3.807 3.808 9.98 0 13.788M12 12h.008v.008H12V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+    </OutlineIcon>
+  );
+}
+
 function OutlineIcon(props: IconProps) {
   return (
     <svg

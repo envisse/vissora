@@ -65,6 +65,27 @@ const previews: Record<string, ComponentType<{ couple: PreviewCouple }>> = {
     ]);
     return renderWithCouple(Template, demo);
   }),
+  cakrawala: dynamic(async () => {
+    const [{ Template }, { demo }] = await Promise.all([
+      import("@/src/components/minimalis/cakrawala/Template"),
+      import("@/src/components/minimalis/cakrawala/demo"),
+    ]);
+    return renderWithCouple(Template, demo);
+  }),
+  teduh: dynamic(async () => {
+    const [{ Template }, { demo }] = await Promise.all([
+      import("@/src/components/minimalis/teduh/Template"),
+      import("@/src/components/minimalis/teduh/demo"),
+    ]);
+    return renderWithCouple(Template, demo);
+  }),
+  lirih: dynamic(async () => {
+    const [{ Template }, { demo }] = await Promise.all([
+      import("@/src/components/minimalis/lirih/Template"),
+      import("@/src/components/minimalis/lirih/demo"),
+    ]);
+    return renderWithCouple(Template, demo);
+  }),
   midnight: dynamic(async () => {
     const [{ Template }, { demo }] = await Promise.all([
       import("@/src/components/minimalis/midnight/Template"),

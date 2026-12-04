@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import {
-  type CSSProperties,
   type MouseEvent,
   type ReactNode,
   useCallback,
@@ -25,6 +24,7 @@ import { MusicPlayer } from "@/src/features/invitations/components/MusicPlayer";
 
 import { chapters } from "./config";
 import type { JedaData } from "./demo";
+import { fontVariables } from "./fonts";
 import styles from "./styles.module.css";
 import { useChapters } from "./use-chapters";
 
@@ -94,10 +94,9 @@ export function InvitationShell({
   const audioRef = useRef<HTMLAudioElement>(null);
   const transition = useRef<Animation | null>(null);
   const nextFocus = useRef(false);
-  const wheelUntil = useRef(0);
+  const pendingScroll = useRef(0);
   const veil = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(-1);
-  const [animate, setAnimate] = useState(false);
   const [paused, setPaused] = useState(false);
   const [slide, setSlide] = useState(0);
   const [slideCycle, setSlideCycle] = useState(0);
@@ -108,28 +107,44 @@ export function InvitationShell({
   const open = active >= 0;
   const go = useCallback(
     (position: number, focus = false) => {
-      if (!chapters[position] || position === active) return;
-      if (!focus && performance.now() < wheelUntil.current) return;
-      setAnimate(Math.abs(position - active) === 1 && active >= 0);
+      const surface = viewport.current;
+      if (!chapters[position] || position === active || !surface) return;
       nextFocus.current =
         focus ||
         Boolean(
           track.current?.children[active]?.contains(document.activeElement),
         );
-      if (!focus) wheelUntil.current = performance.now() + 180;
-      setActive(position);
+      const smooth =
+        Math.abs(position - active) === 1 &&
+        !paused &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      surface.scrollTo({
+        left: position * surface.clientWidth,
+        behavior: smooth ? "smooth" : "instant",
+      });
     },
-    [active],
+    [active, paused],
   );
 
-  useChapters(viewport, track, active, chapters.length, go);
+  useChapters(viewport, track, active, chapters.length, go, setActive);
+
+  useEffect(() => {
+    if (!open) return;
+    const surface = viewport.current;
+    surface?.scrollTo({
+      left: pendingScroll.current * surface.clientWidth,
+      behavior: "instant",
+    });
+  }, [open]);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       const chapter = chapters.findIndex(
         ({ id }) => location.hash === `#${id}`,
       );
-      if (chapter >= 0) setActive(chapter);
+      if (chapter < 0) return;
+      pendingScroll.current = chapter;
+      setActive(chapter);
     });
     return () => cancelAnimationFrame(frame);
   }, []);
@@ -226,6 +241,7 @@ export function InvitationShell({
       matchMedia("(prefers-reduced-motion: reduce)").matches ||
       !overlay
     ) {
+      pendingScroll.current = 0;
       setActive(0);
       return;
     }
@@ -236,6 +252,7 @@ export function InvitationShell({
         fill: "forwards",
       });
       await transition.current.finished;
+      pendingScroll.current = 0;
       setActive(0);
       const previous = transition.current;
       transition.current = overlay.animate([{ opacity: 1 }, { opacity: 0 }], {
@@ -275,7 +292,7 @@ export function InvitationShell({
   return (
     <div
       ref={root}
-      className={styles.template}
+      className={`${styles.template} ${fontVariables}`}
       lang="id"
       data-open={open || undefined}
       data-paused={paused || undefined}
@@ -381,8 +398,6 @@ export function InvitationShell({
         <div
           ref={track}
           className="chapter-track"
-          data-animate={animate || undefined}
-          style={{ "--slide-index": Math.max(active, 0) } as CSSProperties}
         >
           {chapters.map(({ id, title, className }, position) => (
             <section

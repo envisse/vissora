@@ -11,7 +11,7 @@
 
 # CSS Rules
 - Prioritize existing Tailwind utility classes.
-- Prioritize use headless/UI first for basic component then shadcn/ui if needed.
+- Prioritize use shadcn/ui.
 - Avoid unnecessary custom CSS classes and arbitrary values.
 - Reuse existing custom utilities before creating new ones.
 - Do not modify the existing Tailwind configuration unnecessarily.

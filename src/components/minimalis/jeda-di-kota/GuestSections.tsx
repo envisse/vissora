@@ -2,6 +2,8 @@
 
 import { type FormEvent, useEffect, useRef, useState } from "react";
 
+import { ChapterEyebrow } from "./ChapterEyebrow";
+
 type Response = {
   name: string;
   attendance: "hadir" | "tidak";
@@ -80,6 +82,7 @@ export function Rsvp({
   return (
     <div className="contained form-wrap" data-fade="">
       <div className="section-heading">
+        <ChapterEyebrow id="rsvp" label="Konfirmasi" />
         <h2 id="rsvp-title">RSVP</h2>
         <p>Mohon konfirmasi sebelum {date}.</p>
       </div>
@@ -214,12 +217,12 @@ export function Account({
     <article className="account" data-fade="">
       <div className="account-top">
         <h3>{bank}</h3>
-        <span>Contoh rekening</span>
+        <span aria-hidden="true">{bank.slice(0, 1)}</span>
       </div>
       <p className="account-number">{number}</p>
       <div className="account-bottom">
         <p>{name}</p>
-        <button className="text-link" type="button" onClick={copy}>
+        <button className="copy-button" type="button" onClick={copy}>
           {label}
         </button>
       </div>

@@ -6,6 +6,7 @@ import { type MouseEvent, useRef, useState } from "react";
 import { useTemplateMediaSource } from "@/src/components/template/template-asset-gate";
 import { PlayIcon, XMarkIcon } from "@/src/components/ui/heroicons";
 
+import { ChapterEyebrow } from "./ChapterEyebrow";
 import type { JedaData } from "./demo";
 import { CloseDialog, closeBackdrop } from "./InvitationShell";
 
@@ -62,9 +63,10 @@ export function Gallery({ gallery, film }: Pick<JedaData, "gallery" | "film">) {
 
   return (
     <div className="contained gallery-layout">
-      <h2 id="gallery-title" data-fade="">
-        Galeri &amp; video
-      </h2>
+      <div className="section-heading gallery-head" data-fade="">
+        <ChapterEyebrow id="galeri" label="Galeri" />
+        <h2 id="gallery-title">Galeri &amp; video</h2>
+      </div>
       <div className="gallery-grid bento">
         {gallery.map(({ full, ...thumbnail }, i) => (
           <a
@@ -85,24 +87,27 @@ export function Gallery({ gallery, film }: Pick<JedaData, "gallery" | "film">) {
         ))}
       </div>
       <a
-        className="film-link"
+        className="film-card"
         href={film.src}
         aria-haspopup="dialog"
         onClick={openFilm}
         data-fade=""
       >
-        <span className="film-thumb">
-          <Image
-            src={film.poster}
-            alt=""
-            width={720}
-            height={1280}
-            unoptimized
-          />
+        <Image
+          className="film-poster"
+          src={film.poster}
+          alt=""
+          width={720}
+          height={1280}
+          unoptimized
+        />
+        <span className="film-play" aria-hidden="true">
           <PlayIcon className="size-5" />
         </span>
-        <span>
-          Putar video<small>Cuplikan pernikahan</small>
+        <span className="film-text">
+          <span className="eyebrow">Film pernikahan</span>
+          <strong>Putar cuplikan</strong>
+          <small>Kenangan singkat hari kami</small>
         </span>
       </a>
 
